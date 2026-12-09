@@ -1,28 +1,32 @@
-import agptFullImage from 'figma:asset/088cdfc8fdbed01ed4d8b0093cb743cd250909a9.webp';
-import agptGalleryImage from 'figma:asset/a2f33af00d3e3e6aa3ea96e3a84107f561cb220e.webp';
-import charteSPVIEHeroImage from 'figma:asset/2ac0a31040f8e832c0797427d83142e2224f7fbe.webp';
-import charteSPVIEFullImage from 'figma:asset/6c44ee628816da5a7350bb76d11a35f0e80809e1.webp';
-import spvieHeroImage from 'figma:asset/398e9c461c5979e6f004593bfa76a4a7e1b2dc79.webp';
 import spviePreoffreImage from 'figma:asset/0d928552e969fcac485d34a3d6f15ee964935e31.webp';
-import spvieOffreImage from 'figma:asset/1730dac34628c04f84ee8a1877681909e6845865.webp';
-import spviePostoffreImage from 'figma:asset/f3718612005ba2b3d95a1872ddce85660439134b.webp';
-import spvieMobileImage from 'figma:asset/7a56c25206dc63daa132aa1c6fa0ba8d346d7796.webp';
-import cgrmHeroImage from 'figma:asset/f443b2a2b02b367bf523b33d84b0cb2315038a78.webp';
-import cgrmScreensImage from 'figma:asset/bdf67a8a10e5f9a15c5a214ddcc3d0fd15f96839.webp';
-import refonteSiteHeroImage from 'figma:asset/89a2b71b88620b2f445d74ac6a7eb076e12697e1.webp';
-import refonteSiteFullImage from 'figma:asset/757ee9914eb93d187ed398303b571c38964f5a5a.webp';
-import crmBBScreensImage from 'figma:asset/83b3683a5d5bcebec542073ac4a14544cc8fb248.webp';
+import charteSPVIEHeroImage from 'figma:asset/2ac0a31040f8e832c0797427d83142e2224f7fbe.webp';
 import crmBBHeroImage from 'figma:asset/5d851b07767ac527e2d425c5b16fb04013d6005c.webp';
+import charteSPVIEFullImage from 'figma:asset/6c44ee628816da5a7350bb76d11a35f0e80809e1.webp';
+import spvieMobileImage from 'figma:asset/7a56c25206dc63daa132aa1c6fa0ba8d346d7796.webp';
+import crmBBScreensImage from 'figma:asset/83b3683a5d5bcebec542073ac4a14544cc8fb248.webp';
+import refonteSiteHeroImage from 'figma:asset/89a2b71b88620b2f445d74ac6a7eb076e12697e1.webp';
+import agptFullImage from 'figma:asset/088cdfc8fdbed01ed4d8b0093cb743cd250909a9.webp';
+import spvieHeroImage from 'figma:asset/398e9c461c5979e6f004593bfa76a4a7e1b2dc79.webp';
+import refonteSiteFullImage from 'figma:asset/757ee9914eb93d187ed398303b571c38964f5a5a.webp';
+import spvieOffreImage from 'figma:asset/1730dac34628c04f84ee8a1877681909e6845865.webp';
+import agptGalleryImage from 'figma:asset/a2f33af00d3e3e6aa3ea96e3a84107f561cb220e.webp';
+import cgrmScreensImage from 'figma:asset/bdf67a8a10e5f9a15c5a214ddcc3d0fd15f96839.webp';
+import cgrmHeroImage from 'figma:asset/f443b2a2b02b367bf523b33d84b0cb2315038a78.webp';
+import spviePostoffreImage from 'figma:asset/f3718612005ba2b3d95a1872ddce85660439134b.webp';
+import mauniDarkImage from 'figma:asset/mauni-dark.webp';
 // Nouveaux projets
 import mauniHeroImage from 'figma:asset/mauni-hero.webp';
-import mauniOnboardingImage from 'figma:asset/mauni-onboarding.webp';
 import mauniLightImage from 'figma:asset/mauni-light.webp';
-import mauniDarkImage from 'figma:asset/mauni-dark.webp';
-import onboardingRhHeroImage from 'figma:asset/onboarding-rh-hero.webp';
+import mauniOnboardingImage from 'figma:asset/mauni-onboarding.webp';
 import onboardingRhAdminImage from 'figma:asset/onboarding-rh-admin.webp';
 import onboardingRhArrivantImage from 'figma:asset/onboarding-rh-arrivant.webp';
+import onboardingRhHeroImage from 'figma:asset/onboarding-rh-hero.webp';
 import symaHeroImage from 'figma:asset/syma-hero.webp';
 import symaScreensImage from 'figma:asset/syma-screens.webp';
+import taliaHeroImage from 'figma:asset/talia-accueil-dark.webp';
+import taliaListeImage from 'figma:asset/talia-conversations-dark.webp';
+import taliaFilImage from 'figma:asset/talia-fil-reponse-dark.webp';
+import taliaProjetImage from 'figma:asset/talia-projet-dark.webp';
 import trackitHeroImage from 'figma:asset/trackit-hero.webp';
 import trackitScreensImage from 'figma:asset/trackit-screens.webp';
 import { ROUTES } from '../config';
@@ -107,7 +111,7 @@ export const projetsData: Projet[] = [
       },
     ],
     impact:
-      "Un concept devenu produit fonctionnel, utilisé au quotidien.\n\n• App complète de 18 écrans, conçue et développée en solo\n• Connexions bancaires et authentification réelles, déployée en ligne\n• Identité de marque créée de A à Z",
+      'Un concept devenu produit fonctionnel, utilisé au quotidien.\n\n• App complète de 18 écrans, conçue et développée en solo\n• Connexions bancaires et authentification réelles, déployée en ligne\n• Identité de marque créée de A à Z',
     image: mauniHeroImage,
     gallery: [mauniOnboardingImage, mauniLightImage, mauniDarkImage],
   },
@@ -147,7 +151,7 @@ export const projetsData: Projet[] = [
       {
         title: 'Architecture',
         content:
-          "Dessiner le parcours de bout en bout (J-7 → J+30) et un tronc commun déclinable par métier.",
+          'Dessiner le parcours de bout en bout (J-7 → J+30) et un tronc commun déclinable par métier.',
       },
       {
         title: 'Design système',
@@ -161,7 +165,7 @@ export const projetsData: Projet[] = [
       },
     ],
     impact:
-      "Un prototype complet, présenté et validé par les RH SPVIE.\n\n• Solution interne prête à déclencher dès que le recrutement repart\n• Deux espaces fonctionnels : arrivant guidé, pilotage RH\n• Conçue et développée en solo, déployée en ligne",
+      'Un prototype complet, présenté et validé par les RH SPVIE.\n\n• Solution interne prête à déclencher dès que le recrutement repart\n• Deux espaces fonctionnels : arrivant guidé, pilotage RH\n• Conçue et développée en solo, déployée en ligne',
     image: onboardingRhHeroImage,
     gallery: [onboardingRhAdminImage, onboardingRhArrivantImage],
   },
@@ -174,11 +178,12 @@ export const projetsData: Projet[] = [
     subtitle: 'Donner une identité à une agence qui se lance.',
     year: '2026',
     description:
-      "Identité de marque (logo, iconographie, typographie) pour SYMA, agence de communication qui se lance — et un outil web sur-mesure pour comparer les directions et trancher à plusieurs.",
+      'Identité de marque (logo, iconographie, typographie) pour SYMA, agence de communication qui se lance — et un outil web sur-mesure pour comparer les directions et trancher à plusieurs.',
     tags: ['Direction artistique', 'Identité de marque', 'Développement'],
     brand: 'SYMA',
     natureProduit: 'Identité de marque & site de décision',
-    utilisateurPrincipal: 'Une agence de communication qui se lance (2 fondatrices)',
+    utilisateurPrincipal:
+      'Une agence de communication qui se lance (2 fondatrices)',
     objectifProduit:
       "Créer l'identité de SYMA et un outil pour la choisir à plusieurs, sur une base commune.",
     contexte:
@@ -215,7 +220,7 @@ export const projetsData: Projet[] = [
       },
     ],
     impact:
-      "Un vrai projet client livré : identité + outil pour la choisir.\n\n• Identité complète (logo, iconographie, typo) pour une agence qui se lance\n• Un site sur-mesure pour comparer et trancher à plusieurs\n• Conçu et développé en solo, en ligne",
+      'Un vrai projet client livré : identité + outil pour la choisir.\n\n• Identité complète (logo, iconographie, typo) pour une agence qui se lance\n• Un site sur-mesure pour comparer et trancher à plusieurs\n• Conçu et développé en solo, en ligne',
     image: symaHeroImage,
     gallery: [symaScreensImage],
   },
@@ -232,14 +237,15 @@ export const projetsData: Projet[] = [
     tags: ['Design produit', 'React 19', 'Full-stack'],
     brand: 'Trackit',
     natureProduit: 'Application web',
-    utilisateurPrincipal: 'Moi — et tout sériephile qui jongle entre plateformes',
+    utilisateurPrincipal:
+      'Moi — et tout sériephile qui jongle entre plateformes',
     objectifProduit:
       'Centraliser le suivi de ses films et séries : où on en est, quoi regarder ensuite, sur tous ses écrans.',
     contexte:
       "Une série sur Netflix, une autre sur Prime, une troisième sur Crunchyroll — et le fil qui se perd. J'utilisais TV Time, mais je voulais mon propre outil, précis et sous mon contrôle.\n\nJ'ai construit TrackIt en full-stack, seul, comme tracker du quotidien.",
     problematique:
       "Suivre ce qu'on regarde quand tout est éparpillé.\n\nLes points clés :\n\n• Savoir exactement où on en est, épisode par épisode\n• Retrouver quoi regarder ensuite en un tap\n• Récupérer son historique (import TV Time) et le garder synchronisé",
-    role: "Seul aux commandes, du design au full-stack : UI sombre mobile-first, front React 19 + Tailwind, proxy Express + intégration TMDB, authentification Google et synchronisation Firestore, import TV Time.",
+    role: 'Seul aux commandes, du design au full-stack : UI sombre mobile-first, front React 19 + Tailwind, proxy Express + intégration TMDB, authentification Google et synchronisation Firestore, import TV Time.',
     interventions: [
       'Design produit & UI (sombre, mobile-first)',
       'Front React 19 + Tailwind, animations',
@@ -648,6 +654,66 @@ export const projetsData: Projet[] = [
     image: cgrmHeroImage,
     gallery: [cgrmScreensImage],
   },
+  {
+    id: 'talia',
+    category: 'web',
+    tileSize: 'l',
+    accent: '#7C5CFF',
+    title: 'Talia',
+    subtitle: "Donner un visage à l'IA interne du groupe.",
+    year: '2026',
+    description:
+      'Assistant IA interne de SPVIE : design system, direction artistique et développement front complet. Une nébuleuse de particules incarne Talia, et dix ambiances donnent sa couleur à chaque business unit.',
+    tags: [
+      'Design system',
+      'Product Design',
+      'Direction artistique',
+      'Développement',
+    ],
+    brand: 'Talia',
+    natureProduit: 'Assistant conversationnel interne (web et PWA)',
+    utilisateurPrincipal:
+      'Tous les collaborateurs du groupe, toutes BU confondues',
+    objectifProduit:
+      "Faire gagner du temps sur la rédaction, la synthèse et la recherche d'information interne, dans un cadre confidentiel et autorisé.",
+    contexte:
+      "SPVIE voulait son propre assistant IA plutôt que de laisser partir des informations internes vers des outils grand public. Talia s'appuie sur les documents du groupe, cite ses sources, et oriente chaque demande vers l'agent métier de la BU qui la pose.\n\nLe back existait déjà, mais incomplet. Mon rôle couvrait le design et tout le front — avec, en amont, la compréhension du back et les évolutions à lui demander.",
+    problematique:
+      "Un assistant IA interne ne se gagne pas sur la technique : il se gagne sur la confiance et sur l'envie de s'en servir.\n\nLes points clés :\n\n• Donner à Talia une présence propre, loin de l'esthétique « IA » générique\n• Rendre visible d'où vient chaque réponse\n• Servir dix business units avec une seule application",
+    role: 'Design et développement front de bout en bout : direction artistique, design system (jetons, composants, 28 animations validées en labo), écrans, et implémentation complète en React et TypeScript — moteur de la nébuleuse compris. En amont, lecture du back existant et formulation des évolutions nécessaires au développeur back.',
+    interventions: [
+      'Direction artistique & identité de Talia',
+      'Design system (jetons, composants, animations)',
+      'Conception des écrans et des états',
+      'Développement front (React, TypeScript)',
+    ],
+    demarche: [
+      {
+        title: 'Comprendre le back',
+        content:
+          'Lire le back existant pour savoir ce qui était disponible, à quel coût, et demander les évolutions qui manquaient à la vision produit.',
+      },
+      {
+        title: 'Incarner Talia',
+        content:
+          "Concevoir la nébuleuse de particules : condensation à l'ouverture, réflexion, réponse, passage au mini-avatar.",
+      },
+      {
+        title: 'Poser le système',
+        content:
+          "Jetons, composants, dix ambiances de BU, 28 animations numérotées et validées une à une en labo d'animations.",
+      },
+      {
+        title: 'Construire le front',
+        content:
+          "Développer l'interface complète en React et TypeScript, accessible (WCAG 2.2 AA), en thème clair et sombre.",
+      },
+    ],
+    impact:
+      "Un produit complet, documenté pour être repris :\n\n• Un design system testé, du jeton au composant\n• 28 animations validées avant d'être codées\n• Accessibilité WCAG 2.2 AA tenue par des paires de contraste vérifiées\n• Une interface prête à être branchée sur le back",
+    image: taliaHeroImage,
+    gallery: [taliaFilImage, taliaProjetImage, taliaListeImage],
+  },
 ];
 
 // Tous les projets (plus de séparation)
@@ -703,7 +769,7 @@ export function getProjets(lang: Lang): Projet[] {
 export function getTousProjets(lang: Lang) {
   return getProjets(lang).map((projet, index) => ({
     id: projet.id,
-  link: ROUTES.PROJET_DETAIL(projet.id),
+    link: ROUTES.PROJET_DETAIL(projet.id),
     text: projet.title,
     year: projet.year,
     description: projet.description,

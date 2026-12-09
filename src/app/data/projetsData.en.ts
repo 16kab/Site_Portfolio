@@ -108,7 +108,8 @@ export const projetsDataEn: Record<string, ProjetTranslation> = {
     tags: ['Art Direction', 'Brand Identity', 'Development'],
     brand: 'SYMA',
     natureProduit: 'Brand identity & decision site',
-    utilisateurPrincipal: 'A communications agency just getting started (2 founders)',
+    utilisateurPrincipal:
+      'A communications agency just getting started (2 founders)',
     objectifProduit:
       'Create SYMA’s identity and a tool to choose it together, on common ground.',
     contexte:
@@ -173,8 +174,7 @@ export const projetsDataEn: Record<string, ProjetTranslation> = {
     demarche: [
       {
         title: 'Framing',
-        content:
-          'Define the core: episode-by-episode tracking, mobile first.',
+        content: 'Define the core: episode-by-episode tracking, mobile first.',
       },
       {
         title: 'Data',
@@ -188,8 +188,7 @@ export const projetsDataEn: Record<string, ProjetTranslation> = {
       },
       {
         title: 'Account & sync',
-        content:
-          'Add Google auth, Firestore sync and TV Time import.',
+        content: 'Add Google auth, Firestore sync and TV Time import.',
       },
     ],
     impact:
@@ -517,5 +516,52 @@ export const projetsDataEn: Record<string, ProjetTranslation> = {
     ],
     impact:
       "The redesign made it possible to:\n\n• Modernise the mobile interface\n• Improve the readability of information\n• Strengthen consistency with the group's other digital products\n\nInternal feedback was positive, particularly on the clarity and modernisation of the mobile experience.",
+  },
+  talia: {
+    title: 'Talia',
+    subtitle: "Giving the group's internal AI a face.",
+    description:
+      "SPVIE's internal AI assistant: design system, art direction and the full front-end build. A particle nebula embodies Talia, and ten moods give each business unit its colour.",
+    tags: ['Design system', 'Product Design', 'Art Direction', 'Development'],
+    brand: 'Talia',
+    natureProduit: 'Internal conversational assistant (web and PWA)',
+    utilisateurPrincipal: 'Everyone in the group, across all business units',
+    objectifProduit:
+      'Save time on writing, summarising and finding internal information, within a confidential and approved framework.',
+    contexte:
+      "SPVIE wanted its own AI assistant rather than letting internal information flow into consumer tools. Talia draws on the group's documents, cites its sources, and routes every request to the business agent of the unit that asked.\n\nThe back end already existed, but unfinished. My scope covered the design and the whole front end — and, upstream, understanding that back end and specifying the changes it needed.",
+    problematique:
+      'An internal AI assistant is not won on technology: it is won on trust, and on people wanting to use it.\n\nThe key points:\n\n• Give Talia a presence of her own, far from the generic "AI" aesthetic\n• Make it visible where every answer comes from\n• Serve ten business units with a single application',
+    role: 'Design and front-end development end to end: art direction, design system (tokens, components, 28 lab-validated animations), screens, and the full build in React and TypeScript — nebula engine included. Upstream, reading the existing back end and specifying the changes the back-end developer needed to make.',
+    interventions: [
+      "Art direction & Talia's identity",
+      'Design system (tokens, components, motion)',
+      'Screen and state design',
+      'Front-end development (React, TypeScript)',
+    ],
+    demarche: [
+      {
+        title: 'Understand the back end',
+        content:
+          'Read the existing back end to know what was available, at what cost, and ask for the changes the product vision was missing.',
+      },
+      {
+        title: 'Embody Talia',
+        content:
+          'Design the particle nebula: condensing on arrival, thinking, answering, shrinking into the mini avatar.',
+      },
+      {
+        title: 'Lay down the system',
+        content:
+          'Tokens, components, ten business-unit moods, 28 numbered animations validated one by one in a motion lab.',
+      },
+      {
+        title: 'Build the front end',
+        content:
+          'Develop the complete interface in React and TypeScript, accessible (WCAG 2.2 AA), in light and dark themes.',
+      },
+    ],
+    impact:
+      'A complete product, documented so it can be picked up:\n\n• A tested design system, from token to component\n• 28 animations validated before being coded\n• WCAG 2.2 AA accessibility held by verified contrast pairs\n• An interface ready to be wired to the back end',
   },
 };
