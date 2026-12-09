@@ -17,11 +17,11 @@ import { AMBIANCES, M01_ENTREE, ressortDoux } from './nebula/tokens';
 /** Courbe « doux » de Talia, forme CSS (la forme JS vit dans tokens.ts). */
 const EASE_DOUX_CSS = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 
-/* Pulsation du ressort qui porte la nébuleuse d'un repère à l'autre. Amorti
-   critique : départ et arrivée sans à-coup, aucun dépassement, ~1,2 s pour
-   franchir la page. C'est ce qui remplace l'ancien suivi image par image, qui
-   collait au scroll puis sautait d'une section à l'autre. */
-const GLIDE = 3.6;
+/* Ressort qui porte la nébuleuse d'un repère à l'autre. Sous-amorti (ζ ≈ 0,62)
+   comme le « ressort doux » du produit : elle part franchement, dépasse un peu
+   sa cible et y revient. Amorti critique, le trajet était juste — et mort. */
+const GLIDE = 4.6;
+const DAMPING = 0.62;
 /** Rattrapage des réglages non spatiaux (densité, condensation). */
 const SETTLE = 0.22;
 /* Rayon de référence : celui de la nébuleuse dans le produit. Au-delà, la
@@ -132,12 +132,14 @@ const TaliaNebula = forwardRef<NebulaHandle, TaliaNebulaProps>(
             cur.density = g.density;
             cur.gather = g.gather;
           } else {
-            // Ressort amorti critique sur le placement : la nébuleuse ne colle
-            // pas au scroll, elle glisse d'un repère à l'autre et s'immobilise.
+            // Ressort sur le placement : la nébuleuse ne colle pas au scroll,
+            // elle s'élance vers le repère suivant, le dépasse à peine et s'y
+            // repose.
             const v = vel.current;
             for (const axis of ['x', 'y', 'r'] as const) {
               const a =
-                -2 * GLIDE * v[axis] - GLIDE * GLIDE * (cur[axis] - g[axis]);
+                -2 * DAMPING * GLIDE * v[axis] -
+                GLIDE * GLIDE * (cur[axis] - g[axis]);
               v[axis] += a * dt;
               cur[axis] += v[axis] * dt;
             }

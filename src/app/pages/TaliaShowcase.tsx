@@ -337,6 +337,10 @@ type Stage = {
   density: number;
   gather: number;
   opacity: number;
+  /** État de mouvement du produit : amplitude et vitesse du bruit. */
+  state: 'repos' | 'reflexion' | 'reponse';
+  /** Repli sur écran étroit, où le texte occupe toute la largeur. */
+  narrow?: Partial<Pick<Stage, 'x' | 'y' | 'r' | 'opacity'>>;
 };
 
 const clamp = (min: number, v: number, max: number) =>
@@ -347,6 +351,10 @@ const produitScale = (vw: number) => clamp(63, vw * 0.0625, 90);
 /** Taille « en passant » : présente, jamais encombrante. */
 const asideScale = (vw: number) => clamp(70, vw * 0.07, 104);
 
+/* L'état de mouvement change de section en section : au repos elle respire à
+   peine, en réflexion elle s'agite, en réponse elle pulse. Ce sont les trois
+   états du produit, repris tels quels — c'est ce qui l'empêche d'avoir l'air
+   d'une image fixe qu'on déplace. */
 const STAGES: Record<string, Stage> = {
   hero: {
     x: 0,
@@ -355,6 +363,7 @@ const STAGES: Record<string, Stage> = {
     density: 1.05,
     gather: 1,
     opacity: 1,
+    state: 'reponse',
   },
   manifeste: {
     x: 0.34,
@@ -363,6 +372,8 @@ const STAGES: Record<string, Stage> = {
     density: 1.05,
     gather: 1,
     opacity: 0.75,
+    state: 'repos',
+    narrow: { x: 0.42, opacity: 0.38 },
   },
   nebuleuse: {
     x: 0.25,
@@ -371,16 +382,23 @@ const STAGES: Record<string, Stage> = {
     density: 1.05,
     gather: 1,
     opacity: 1,
+    state: 'reflexion',
+    // Elle a sa propre place au-dessus du texte (.t-neb-room).
+    narrow: { x: 0, y: 0.26, r: (vw) => vw * 0.3 },
   },
-  // Les captures : la nébuleuse passe en énorme, déborde à gauche, et ne
-  // bouge plus pendant que les écrans s'empilent à droite.
+  // Les captures : elle tient la gauche et déborde de l'écran, assez grande
+  // pour faire masse, assez discrète pour laisser lire la colonne de droite.
   ecrans: {
-    x: -0.42,
+    x: -0.38,
     y: 0,
-    r: (vw, vh) => Math.max(vw * 0.38, vh * 0.52),
+    r: (vw, vh) => Math.max(vw * 0.16, vh * 0.25),
     density: 1.05,
     gather: 1,
     opacity: 0.9,
+    state: 'reponse',
+    // Sur mobile le texte occupe toute la largeur : la nébuleuse recule au
+    // bord et s'efface, sinon les particules passent dans les lettres.
+    narrow: { x: -0.5, r: (vw) => vw * 0.46, opacity: 0.2 },
   },
   technique: {
     x: 0.36,
@@ -389,6 +407,8 @@ const STAGES: Record<string, Stage> = {
     density: 0.8,
     gather: 1,
     opacity: 0.5,
+    state: 'reflexion',
+    narrow: { opacity: 0.3 },
   },
   // Fin de page : les particules repartent dans toute la scène.
   systeme: {
@@ -398,6 +418,7 @@ const STAGES: Record<string, Stage> = {
     density: 1.05,
     gather: 0.12,
     opacity: 0.32,
+    state: 'repos',
   },
 };
 
@@ -409,6 +430,7 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
   const [opacity, setOpacity] = useState(1);
   const [ambiance, setAmbiance] = useState(0);
   const ambianceRef = useRef(0);
+  const stageRef = useRef('');
 
   /* Un seul passage au scroll : il choisit l'étape active (la section qui
      contient le centre de l'écran), pose le repère de la nébuleuse dans la
@@ -418,12 +440,32 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
     if (!root) return;
     let raf = 0;
 
+    /* Entrées au défilement : chaque bloc monte avec un léger dépassement, le
+       même ressort que le produit, et les blocs d'une même rangée se suivent
+       (--d) pour que le texte précède toujours son écran.
+
+       Balayage plutôt qu'IntersectionObserver : l'observateur ne signale rien
+       quand un élément passe de « sous l'écran » à « au-dessus » en une seule
+       image — un défilement rapide ou un saut d'ancre laissait des blocs
+       invisibles pour de bon. */
+    const pending = new Set(root.querySelectorAll<HTMLElement>('.t-reveal'));
+    function reveal(vh: number) {
+      if (!pending.size) return;
+      for (const el of pending) {
+        if (el.getBoundingClientRect().top < vh * 0.88) {
+          el.classList.add('in');
+          pending.delete(el);
+        }
+      }
+    }
+
     function read() {
       const r = rootRef.current;
       if (!r) return;
       const vw = innerWidth;
       const vh = innerHeight;
       const mid = vh / 2;
+      reveal(vh);
       const sections = Array.from(
         r.querySelectorAll<HTMLElement>('[data-stage]'),
       );
@@ -448,15 +490,20 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
       const stage = STAGES[key] ?? STAGES.hero;
       // Sur mobile la nébuleuse géante passe derrière les cartes : à pleine
       // intensité elle rendrait les titres de section illisibles.
-      const narrow = vw < 860;
-      setOpacity(narrow && key === 'ecrans' ? 0.5 : stage.opacity);
+      const st =
+        vw < 860 && stage.narrow ? { ...stage, ...stage.narrow } : stage;
+      setOpacity(st.opacity);
       neb.current?.target({
-        x: stage.x * vw,
-        y: stage.y * vh,
-        r: stage.r(vw, vh),
-        density: stage.density,
-        gather: stage.gather,
+        x: st.x * vw,
+        y: st.y * vh,
+        r: st.r(vw, vh),
+        density: st.density,
+        gather: st.gather,
       });
+      if (key !== stageRef.current) {
+        stageRef.current = key;
+        neb.current?.state(stage.state);
+      }
 
       // Les dix ambiances se succèdent sur la hauteur de la page : une seule
       // app, dix couleurs — montré plutôt que raconté.
@@ -544,70 +591,102 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
       </section>
 
       <section className="t-sec t-manifeste" data-stage="manifeste">
-        <span className="t-label">{t.manifesteLabel}</span>
-        <h2 className="t-lead">
+        <span className="t-label t-reveal">{t.manifesteLabel}</span>
+        <h2 className="t-lead t-reveal">
           {t.manifesteTitle[0]}
           <em>{t.manifesteTitle[1]}</em>
         </h2>
         <div className="t-cols">
-          {t.manifesteP.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
+          {t.manifesteP.map((p, i) => (
+            <p
+              className="t-reveal"
+              key={p.slice(0, 24)}
+              style={{ '--d': i } as React.CSSProperties}
+            >
+              {p}
+            </p>
           ))}
         </div>
       </section>
 
       <section className="t-sec t-neb" data-stage="nebuleuse">
+        {/* Sur mobile, la nébuleuse a besoin de sa place au-dessus du texte :
+            c'est elle, le sujet de la section. */}
+        <div className="t-neb-room" aria-hidden="true" />
         <div className="t-neb-text">
-          <span className="t-label">{t.nebuleuseLabel}</span>
-          <h2 className="t-lead">
+          <span className="t-label t-reveal">{t.nebuleuseLabel}</span>
+          <h2 className="t-lead t-reveal">
             {t.nebuleuseTitle[0]}
             <em>{t.nebuleuseTitle[1]}</em>
           </h2>
-          {t.nebuleuseP.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
+          {t.nebuleuseP.map((p, i) => (
+            <p
+              className="t-reveal"
+              key={p.slice(0, 24)}
+              style={{ '--d': i } as React.CSSProperties}
+            >
+              {p}
+            </p>
           ))}
-          <p className="t-note">{t.nebuleuseNote}</p>
+          <p className="t-note t-reveal">{t.nebuleuseNote}</p>
         </div>
       </section>
 
-      {/* 03 : les écrans s'empilent à droite, la nébuleuse tient la gauche. */}
+      {/* 03 : les écrans se succèdent à droite — texte d'abord, image
+          ensuite, chacun à son tour — pendant que la nébuleuse tient la
+          gauche et ne bouge plus. */}
       <section className="t-sec t-produit" data-stage="ecrans">
         <div className="t-prod-head">
-          <span className="t-label">{t.produitLabel}</span>
-          <h2 className="t-lead">
+          <span className="t-label t-reveal">{t.produitLabel}</span>
+          <h2 className="t-lead t-reveal">
             {t.produitTitle[0]}
             <em>{t.produitTitle[1]}</em>
           </h2>
         </div>
-        <div className="t-stack">
+        <div className="t-shots">
           {SCREENS.map((s, i) => {
             const c = t.screens[s.id];
             return (
-              <figure
-                className="t-card"
-                key={s.id}
-                style={{ '--i': i } as React.CSSProperties}
-              >
+              <figure className="t-shot" key={s.id}>
+                <figcaption>
+                  <span className="t-shot-n t-reveal">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <strong className="t-reveal">{c.t}</strong>
+                  <span
+                    className="t-reveal"
+                    style={{ '--d': 1 } as React.CSSProperties}
+                  >
+                    {c.b}
+                  </span>
+                </figcaption>
                 <img
+                  className="t-reveal"
+                  style={{ '--d': 2 } as React.CSSProperties}
                   src={isDark ? s.dark : s.light}
                   alt={c.t}
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption>
-                  <strong>{c.t}</strong>
-                  <span>{c.b}</span>
-                </figcaption>
               </figure>
             );
           })}
-          <figure
-            className="t-card t-card-mob"
-            style={{ '--i': SCREENS.length } as React.CSSProperties}
-          >
+          <figure className="t-shot t-shot-mob">
+            <figcaption>
+              <span className="t-shot-n t-reveal">06</span>
+              <strong className="t-reveal">{t.mobileTitle}</strong>
+              <span
+                className="t-reveal"
+                style={{ '--d': 1 } as React.CSSProperties}
+              >
+                {t.mobileNote}
+              </span>
+            </figcaption>
             <div className="t-phones">
-              {PHONES.map((p) => (
+              {PHONES.map((p, i) => (
                 <img
+                  className="t-reveal"
+                  style={{ '--d': 2 + i } as React.CSSProperties}
                   key={p.id}
                   src={isDark ? p.dark : p.light}
                   alt=""
@@ -616,28 +695,34 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
                 />
               ))}
             </div>
-            <figcaption>
-              <strong>{t.mobileTitle}</strong>
-              <span>{t.mobileNote}</span>
-            </figcaption>
           </figure>
         </div>
       </section>
 
       <section className="t-sec t-tech" data-stage="technique">
-        <span className="t-label">{t.techLabel}</span>
-        <h2 className="t-lead">
+        <span className="t-label t-reveal">{t.techLabel}</span>
+        <h2 className="t-lead t-reveal">
           {t.techTitle[0]}
           <em>{t.techTitle[1]}</em>
         </h2>
         <div className="t-cols">
-          {t.techP.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
+          {t.techP.map((p, i) => (
+            <p
+              className="t-reveal"
+              key={p.slice(0, 24)}
+              style={{ '--d': i } as React.CSSProperties}
+            >
+              {p}
+            </p>
           ))}
         </div>
         <ol className="t-steps">
           {t.techCards.map((c, i) => (
-            <li key={c.t}>
+            <li
+              className="t-reveal"
+              key={c.t}
+              style={{ '--d': i } as React.CSSProperties}
+            >
               <span className="t-step-n">{String(i + 1).padStart(2, '0')}</span>
               <strong>{c.t}</strong>
               <span>{c.b}</span>
@@ -647,15 +732,19 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
       </section>
 
       <section className="t-sec t-system" data-stage="systeme">
-        <span className="t-label">{t.systemeLabel}</span>
-        <h2 className="t-lead t-lead-wide">
+        <span className="t-label t-reveal">{t.systemeLabel}</span>
+        <h2 className="t-lead t-lead-wide t-reveal">
           {t.systemeTitle[0]}
           <em>{t.systemeTitle[1]}</em>
         </h2>
-        <p className="t-system-p">{t.systemeP}</p>
+        <p className="t-system-p t-reveal">{t.systemeP}</p>
         <div className="t-facts">
-          {t.systemeCards.map((c) => (
-            <div className="t-fact" key={c.t}>
+          {t.systemeCards.map((c, i) => (
+            <div
+              className="t-fact t-reveal"
+              key={c.t}
+              style={{ '--d': i % 3 } as React.CSSProperties}
+            >
               <span className="t-fact-n">{c.n}</span>
               <strong>{c.t}</strong>
               <span>{c.b}</span>
@@ -663,16 +752,15 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
           ))}
         </div>
 
-        {/* Les dix ambiances, en une ligne : l'essentiel sans la place. */}
+        {/* Les dix ambiances, en une ligne : l'essentiel sans la place. La
+            bande est une légende, pas un mécanisme — rien n'y réagit au
+            défilement. */}
         <div className="t-amb">
-          <h3>{t.ambiancesTitle}</h3>
-          <p>{t.ambiancesP}</p>
+          <h3 className="t-reveal">{t.ambiancesTitle}</h3>
+          <p className="t-reveal">{t.ambiancesP}</p>
           <ul className="t-amb-strip">
-            {AMBIANCE_NAMES.map((name, i) => (
-              <li
-                className={`t-amb-chip${i === ambiance ? ' on' : ''}`}
-                key={name}
-              >
+            {AMBIANCE_NAMES.map((name) => (
+              <li className="t-amb-chip" key={name}>
                 <span className="t-amb-dots" aria-hidden="true">
                   {AMBIANCES[name].nebula.map((c) => (
                     <i key={c} style={{ background: c }} />
@@ -686,15 +774,15 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
 
         <div className="t-a11y">
           <div className="t-a11y-head">
-            <h3>
+            <h3 className="t-reveal">
               {t.a11yTitle[0]}
               <em>{t.a11yTitle[1]}</em>
             </h3>
-            <p>{t.a11yP}</p>
+            <p className="t-reveal">{t.a11yP}</p>
           </div>
           <dl className="t-a11y-list">
             {t.a11yList.map((c) => (
-              <div key={c.t}>
+              <div className="t-reveal" key={c.t}>
                 <dt>{c.t}</dt>
                 <dd>{c.b}</dd>
               </div>
