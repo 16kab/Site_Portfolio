@@ -1,29 +1,30 @@
-import { Navigate, useNavigate, useParams } from 'react-router';
-import { useState, useRef, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { Navigate, useNavigate, useParams } from 'react-router';
+import svgPaths from '../../imports/svg-jlpjaqyx1i';
 import ContactFooter from '../components/ContactFooter';
+import NewProjectCard from '../components/common/NewProjectCard';
+import { ImageLightbox } from '../components/ImageLightbox';
+import PageMeta from '../components/PageMeta';
 import { ScrollFadeIn } from '../components/ScrollFadeIn';
 import { ScrollRevealTitle } from '../components/ScrollRevealTitle';
-import NewProjectCard from '../components/common/NewProjectCard';
-import { getProjets, getTousProjets } from '../data/projetsData';
 import { ROUTES } from '../config';
-import { scrollBodyTo } from '../utils/scrollBodyTo';
-import svgPaths from '../../imports/svg-jlpjaqyx1i';
-import PageMeta from '../components/PageMeta';
-import { ImageLightbox } from '../components/ImageLightbox';
-import { useScrollSpy } from '../hooks';
 import { usePageTransition } from '../context/PageTransitionContext';
+import { getProjets, getTousProjets } from '../data/projetsData';
+import { useScrollSpy } from '../hooks';
 import { useLang, useT } from '../i18n';
-import MauniShowcase from './MauniShowcase';
-import OnboardingRHShowcase from './OnboardingRHShowcase';
-import SymaShowcase from './SymaShowcase';
-import TrackItShowcase from './TrackItShowcase';
-import ParcoursB2CShowcase from './ParcoursB2CShowcase';
-import CrmBigBrokerShowcase from './CrmBigBrokerShowcase';
+import { scrollBodyTo } from '../utils/scrollBodyTo';
 import AgptShowcase from './AgptShowcase';
-import RefonteSpvieShowcase from './RefonteSpvieShowcase';
 import CharteSpvieShowcase from './CharteSpvieShowcase';
+import CrmBigBrokerShowcase from './CrmBigBrokerShowcase';
+import MauniShowcase from './MauniShowcase';
 import MobileCgrmShowcase from './MobileCgrmShowcase';
+import OnboardingRHShowcase from './OnboardingRHShowcase';
+import ParcoursB2CShowcase from './ParcoursB2CShowcase';
+import RefonteSpvieShowcase from './RefonteSpvieShowcase';
+import SymaShowcase from './SymaShowcase';
+import TaliaShowcase from './TaliaShowcase';
+import TrackItShowcase from './TrackItShowcase';
 
 const STRINGS = {
   fr: {
@@ -180,6 +181,9 @@ export default function ProjetDetail() {
   }
   if (projet.id === 'mobile-cgrm') {
     return <MobileCgrmShowcase projet={projet} />;
+  }
+  if (projet.id === 'talia') {
+    return <TaliaShowcase projet={projet} />;
   }
 
   // Scroll to section : offset de 120 px pour le menu sticky

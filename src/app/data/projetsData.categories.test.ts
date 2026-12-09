@@ -7,6 +7,7 @@ const EXPECTED: Record<string, (typeof CATS)[number]> = {
   'onboarding-rh': 'web', 'refonte-spvie': 'web',
   'parcours-spvieassurances': 'web', 'crm-bigbroker': 'web',
   syma: 'branding', agpt: 'branding', 'charte-spvie': 'branding',
+  talia: 'web',
 };
 
 describe('projets — catégories & tailles', () => {

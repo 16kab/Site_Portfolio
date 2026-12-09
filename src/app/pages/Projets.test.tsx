@@ -110,9 +110,9 @@ beforeEach(() => {
   clearTransition.mockClear();
 });
 
-it('câble les 10 projets au carousel', () => {
+it('câble les 11 projets au carousel', () => {
   renderProjets();
-  expect(screen.getByTestId('count').textContent).toBe('10');
+  expect(screen.getByTestId('count').textContent).toBe('11');
 });
 
 it('mappe credit=discipline, meta=année, accent', () => {

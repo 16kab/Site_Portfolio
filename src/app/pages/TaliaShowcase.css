@@ -1,0 +1,177 @@
+/* Talia — assistant IA interne de SPVIE. DA fidèle au produit : interface
+   neutre (jetons de thème repris tels quels de Talia), typo Outfit, et toute
+   la couleur portée par la seule nébuleuse, qui traverse la page de bout en
+   bout. Clair et sombre, comme le produit. */
+
+.talia-showcase {
+  --title-font: 'Outfit', sans-serif;
+  --body-font: 'Outfit', sans-serif;
+  --mono-font: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
+  /* Thème clair de Talia. */
+  --stage: #f7f7fb;
+  --surface: #ffffff;
+  --ink: #1b1b23;
+  --muted: #636377;
+  --line: rgba(20, 20, 40, 0.1);
+  --img-shadow: 0 30px 70px -50px rgba(20, 20, 40, 0.55);
+  --amb: #7c5cff;
+  --portfolio-card-bg: #ffffff;
+  --portfolio-card-border: rgba(20, 20, 40, 0.1);
+  --portfolio-text-muted: #636377;
+  position: relative;
+  overflow-x: clip;
+  background: var(--stage);
+  color: var(--ink);
+  font-family: var(--body-font);
+}
+/* Thème sombre de Talia. */
+.dark .talia-showcase {
+  --stage: #0e0e13;
+  --surface: #18181f;
+  --ink: #ececf2;
+  --muted: #9a9aae;
+  --line: rgba(255, 255, 255, 0.11);
+  --img-shadow: 0 30px 70px -48px rgba(0, 0, 0, 0.9);
+  --portfolio-card-bg: #18181f;
+  --portfolio-card-border: rgba(255, 255, 255, 0.1);
+  --portfolio-text-muted: #9a9aae;
+}
+
+/* ---- Scène de la nébuleuse : un calque fixe, derrière tout le contenu ---- */
+/* Trois plans : le fond du hero (0), la nébuleuse (1), le contenu (2). La
+   nébuleuse passe ainsi par-dessus le voile du hero mais sous les textes et
+   les captures d'écran. */
+.talia-showcase .talia-nebula-scene { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.talia-showcase > section { position: relative; z-index: 2; }
+.talia-showcase .t-hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100dvh; z-index: 0; overflow: hidden; }
+/* Ancres : des boîtes invisibles qui disent au moteur où se poser. */
+.talia-showcase .t-anchor { display: block; pointer-events: none; }
+
+/* ---- Hero : image du projet (cible du morph) + voile, la vraie nébuleuse
+   se condense par-dessus ---- */
+.talia-showcase .t-hero { width: 100vw; height: 100dvh; display: flex; align-items: flex-end; justify-content: center; }
+.talia-showcase .t-hero-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.talia-showcase .t-hero-scrim { position: absolute; inset: 0; background: radial-gradient(130% 90% at 50% 44%, rgba(8, 8, 14, 0.95), rgba(8, 8, 14, 0.99) 55%), linear-gradient(to top, rgba(8, 8, 14, 1) 0%, rgba(8, 8, 14, 0.94) 48%, rgba(8, 8, 14, 0.88) 100%); }
+/* L'ancre du hero reprend le jeton de Talia (--hero-anchor-size) : la
+   nébuleuse garde l'échelle qu'elle a dans le produit, donc sa densité et ses
+   couleurs. Plus grande, les 2 600 particules s'étaleraient et pâliraient. */
+.talia-showcase .t-anchor-hero { position: absolute; left: 50%; top: 40%; width: clamp(126px, 12.5vw, 180px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.talia-showcase .t-hero-in { position: relative; z-index: 2; width: min(900px, 90vw); text-align: center; color: #fff; padding-bottom: clamp(74px, 14vh, 150px); animation: t-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes t-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.talia-showcase .t-ey { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.7rem; font-weight: 600; color: rgba(255, 255, 255, 0.72); margin-bottom: 20px; }
+.talia-showcase .t-hero h1 { font-family: var(--title-font); font-weight: 600; font-size: clamp(3rem, 9vw, 7rem); line-height: 0.98; letter-spacing: -0.035em; margin: 0; color: #fff; }
+.talia-showcase .t-hero-sub { color: rgba(255, 255, 255, 0.84); font-size: clamp(1rem, 1.7vw, 1.3rem); line-height: 1.5; max-width: 46ch; margin: 20px auto 0; }
+.talia-showcase .t-meta { display: flex; gap: 10px 22px; flex-wrap: wrap; justify-content: center; margin-top: 30px; font-size: 0.82rem; color: rgba(255, 255, 255, 0.62); }
+.talia-showcase .t-meta > span + span::before { content: '·'; margin-right: 22px; color: rgba(255, 255, 255, 0.3); }
+.talia-showcase .t-scroll { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 2; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.62rem; color: rgba(255, 255, 255, 0.45); }
+
+/* ---- Rythme commun des sections ---- */
+.talia-showcase .t-sec { width: min(1180px, 90vw); margin: 0 auto; padding: clamp(96px, 15vh, 180px) 0; }
+.talia-showcase .t-label { display: block; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.7rem; font-weight: 600; color: var(--muted); margin-bottom: 20px; }
+.talia-showcase .t-lead { font-family: var(--title-font); font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.028em; margin: 0 0 34px; max-width: 20ch; }
+.talia-showcase .t-lead em { font-style: normal; color: var(--muted); }
+.talia-showcase p { font-size: clamp(0.98rem, 1.15vw, 1.1rem); line-height: 1.68; color: var(--muted); margin: 0 0 18px; }
+.talia-showcase .t-note { font-size: 0.86rem; color: var(--muted); opacity: 0.8; border-left: 2px solid var(--line); padding-left: 14px; }
+.talia-showcase .t-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px; max-width: 980px; }
+
+/* ---- 01 : le manifeste. La nébuleuse se pose à droite du texte, discrète. ---- */
+.talia-showcase .t-manifeste { position: relative; }
+.talia-showcase .t-anchor-manif { position: absolute; right: 4%; top: 56%; width: clamp(140px, 14vw, 200px); aspect-ratio: 1; transform: translateY(-50%); }
+
+/* ---- 02 : la nébuleuse, texte à gauche, scène à droite ---- */
+.talia-showcase .t-neb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(40px, 6vw, 90px); align-items: center; }
+.talia-showcase .t-neb-stage { position: relative; aspect-ratio: 1; }
+.talia-showcase .t-anchor-neb { position: absolute; left: 50%; top: 50%; width: clamp(170px, 17vw, 240px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+
+/* ---- 03 : les dix ambiances ---- */
+.talia-showcase .t-amb-head { max-width: 62ch; margin-bottom: clamp(40px, 6vh, 72px); }
+.talia-showcase .t-amb-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(40px, 6vw, 90px); align-items: start; }
+.talia-showcase .t-amb-stage { position: sticky; top: 24vh; aspect-ratio: 1; }
+.talia-showcase .t-anchor-amb { position: absolute; left: 50%; top: 50%; width: clamp(160px, 16vw, 225px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.talia-showcase .t-amb-row { display: grid; grid-template-columns: 2.6rem 1fr auto auto; align-items: center; gap: 18px; padding: 20px 4px; border-top: 1px solid var(--line); opacity: 0.42; transition: opacity 420ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+.talia-showcase .t-amb-row:last-child { border-bottom: 1px solid var(--line); }
+.talia-showcase .t-amb-row.on { opacity: 1; }
+.talia-showcase .t-amb-n { font-family: var(--mono-font); font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.talia-showcase .t-amb-name { font-family: var(--title-font); font-size: clamp(1.1rem, 1.8vw, 1.5rem); font-weight: 500; letter-spacing: -0.015em; }
+.talia-showcase .t-amb-swatches { display: flex; gap: 5px; }
+.talia-showcase .t-amb-swatches i { width: 17px; height: 17px; border-radius: 50%; display: block; }
+.talia-showcase .t-amb-hex { font-family: var(--mono-font); font-size: 0.7rem; color: var(--muted); min-width: 7ch; text-align: right; }
+
+/* ---- 04 : les écrans ---- */
+.talia-showcase .t-prod-head { display: flex; align-items: center; gap: 24px; margin-bottom: clamp(40px, 6vh, 72px); }
+/* L'ancre du mini-avatar : la nébuleuse vient se poser là, à la taille réelle
+   de l'avatar du produit (M02). */
+.talia-showcase .t-anchor-avatar { position: relative; width: 56px; height: 56px; flex: none; }
+.talia-showcase .t-prod-head .t-lead { margin-bottom: 0; }
+.talia-showcase .t-screens { display: flex; flex-direction: column; gap: clamp(64px, 10vh, 120px); }
+.talia-showcase .t-screen { margin: 0; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+/* Une rangée sur deux inverse image et légende — et les largeurs de
+   colonnes suivent, sinon la capture rétrécirait une fois sur deux. */
+.talia-showcase .t-screen:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+.talia-showcase .t-screen:nth-child(even) > img { order: 2; }
+.talia-showcase .t-screen img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--img-shadow); }
+.talia-showcase .t-screen figcaption { display: flex; flex-direction: column; gap: 12px; }
+.talia-showcase .t-screen figcaption strong { font-family: var(--title-font); font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.talia-showcase .t-screen figcaption span { font-size: 0.98rem; line-height: 1.65; color: var(--muted); }
+.talia-showcase .t-mobile { margin-top: clamp(80px, 12vh, 150px); text-align: center; }
+.talia-showcase .t-mobile h3 { font-family: var(--title-font); font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.022em; margin: 0 0 40px; }
+.talia-showcase .t-phones { display: flex; justify-content: center; gap: clamp(20px, 4vw, 54px); flex-wrap: wrap; }
+.talia-showcase .t-phones img { display: block; width: min(250px, 42vw); height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--img-shadow); }
+.talia-showcase .t-mobile .t-note { display: inline-block; text-align: left; margin-top: 32px; }
+
+/* ---- 05 : le rôle technique ---- */
+.talia-showcase .t-tech { position: relative; }
+.talia-showcase .t-anchor-tech { position: absolute; right: 2vw; top: 14%; width: clamp(130px, 13vw, 185px); aspect-ratio: 1; }
+.talia-showcase .t-steps { list-style: none; margin: clamp(44px, 7vh, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.talia-showcase .t-steps li { background: var(--surface); padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; gap: 10px; }
+.talia-showcase .t-step-n { font-family: var(--mono-font); font-size: 0.72rem; color: var(--amb); font-variant-numeric: tabular-nums; }
+.talia-showcase .t-steps strong { font-family: var(--title-font); font-size: 1.08rem; font-weight: 600; letter-spacing: -0.015em; }
+.talia-showcase .t-steps span:last-child { font-size: 0.93rem; line-height: 1.6; color: var(--muted); }
+
+/* ---- 06 : le système ---- */
+.talia-showcase .t-system-p { max-width: 58ch; }
+.talia-showcase .t-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.6vw, 34px); margin-top: clamp(44px, 7vh, 80px); }
+.talia-showcase .t-fact { display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 2px solid var(--amb); }
+.talia-showcase .t-fact-n { font-family: var(--title-font); font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.talia-showcase .t-fact strong { font-family: var(--title-font); font-size: 1rem; font-weight: 600; letter-spacing: -0.012em; }
+.talia-showcase .t-fact span:last-child { font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+
+/* ---- Fin : la nébuleuse se disperse derrière la dernière phrase ---- */
+.talia-showcase .t-fin { position: relative; text-align: center; padding-block: clamp(140px, 24vh, 260px); }
+/* La dispersion finale, elle, assume l'étalement : les particules repartent
+   dans toute la scène, c'est le propos. */
+.talia-showcase .t-anchor-fin { position: absolute; left: 50%; top: 50%; width: min(52vh, 40vw); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.talia-showcase .t-fin-title { font-family: var(--title-font); font-size: clamp(1.8rem, 4.6vw, 3.4rem); font-weight: 600; letter-spacing: -0.03em; margin: 0 0 26px; }
+.talia-showcase .t-fin p { max-width: 54ch; margin-inline: auto; }
+
+/* ---- Mobile ---- */
+@media (max-width: 860px) {
+  .talia-showcase .t-cols,
+  .talia-showcase .t-steps,
+  .talia-showcase .t-facts { grid-template-columns: 1fr; }
+  .talia-showcase .t-facts { gap: 30px; }
+  .talia-showcase .t-neb,
+  .talia-showcase .t-amb-grid { grid-template-columns: 1fr; }
+  /* Sur mobile la nébuleuse n'a plus de colonne : elle passe au-dessus de la
+     liste des ambiances et y reste collée pendant qu'on fait défiler les
+     lignes. Posée derrière, elle rendait la liste illisible. */
+  .talia-showcase .t-neb-stage { aspect-ratio: 1.6; }
+  .talia-showcase .t-amb-stage { order: -1; position: sticky; top: 13vh; height: clamp(130px, 38vw, 170px); aspect-ratio: auto; margin-bottom: 18px; pointer-events: none; z-index: 1; }
+  .talia-showcase .t-anchor-amb { width: clamp(118px, 34vw, 155px); }
+  /* La liste passe SOUS la nébuleuse collée : opaque, sinon les lignes se
+     superposent aux particules (la scène est un calque de fond). */
+  .talia-showcase .t-amb-list { position: relative; z-index: 2; background: var(--stage); }
+  .talia-showcase .t-amb-row { grid-template-columns: 2.2rem 1fr auto; gap: 12px; padding: 16px 2px; }
+  .talia-showcase .t-amb-hex { display: none; }
+  .talia-showcase .t-screen { grid-template-columns: 1fr; gap: 20px; }
+  .talia-showcase .t-screen:nth-child(even) > img { order: 0; }
+  .talia-showcase .t-prod-head { gap: 16px; }
+  .talia-showcase .t-anchor-avatar { width: 42px; height: 42px; }
+  .talia-showcase .t-anchor-tech { right: 0; top: 6%; width: 36vw; }
+  .talia-showcase .t-hero-in { padding-bottom: clamp(60px, 11vh, 110px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talia-showcase .t-hero-in { animation: none; }
+  .talia-showcase .t-amb-row { transition: none; }
+}
