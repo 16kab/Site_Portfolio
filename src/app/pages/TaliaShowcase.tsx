@@ -50,7 +50,7 @@ const STRINGS = {
     metaRole: 'Design & front',
     metaClient: 'SPVIE Groupe — interne',
     metaYear: '2026',
-    metaTools: 'React, TypeScript, Figma',
+    metaTools: 'React, TypeScript',
     scroll: 'Faire défiler',
     manifesteLabel: '01 — Le produit',
     manifesteTitle: ['Un assistant interne, ', 'pas un chatbot de plus.'],
@@ -66,12 +66,7 @@ const STRINGS = {
     ],
     nebuleuseNote:
       'Le produit a deux moteurs : un rendu WebGL et un repli Canvas 2D visuellement identique. Le portfolio utilise le second — pas de three.js embarqué pour une seule page.',
-    ambiancesLabel: '03 — Dix ambiances',
-    ambiancesTitle: ['Une seule app, ', 'dix couleurs.'],
-    ambiancesP:
-      "Chaque business unit a son ambiance, attribuée et non modifiable : le collaborateur reconnaît la sienne sans avoir à la choisir. L'interface, elle, ne bouge pas d'un pixel — seule Talia change de couleur.",
-    ambiancesHint: 'Défilez : la nébuleuse passe d’une ambiance à l’autre.',
-    produitLabel: '04 — Le produit',
+    produitLabel: '03 — À l’écran',
     produitTitle: ['Ce que ça donne ', 'à l’écran.'],
     screens: {
       accueil: {
@@ -95,10 +90,10 @@ const STRINGS = {
         b: 'Conversations épinglées, groupées par temps, recherchables, renommables. Dense sans être tassé : c’est l’écran où l’on passe le plus vite.',
       },
     },
-    mobileTitle: 'Et le même produit en poche.',
+    mobileTitle: 'Et le même produit en poche',
     mobileNote:
-      'Installable depuis Edge comme une app, avec un écran hors ligne.',
-    techLabel: '05 — Mon rôle',
+      'Installable depuis Edge comme une app, avec un écran hors ligne. Les mêmes composants, le même système — pas une version au rabais.',
+    techLabel: '04 — Mon rôle',
     techTitle: ['Le back existait. ', 'Incomplet.'],
     techP: [
       "Je l'ai lu avant de dessiner. Comprendre ce qu'il savait faire, ce qu'il ne savait pas encore, et ce que ça coûtait de le lui apprendre.",
@@ -116,48 +111,84 @@ const STRINGS = {
       },
       {
         t: 'Concevoir le système',
-        b: 'Jetons, composants, états, 28 animations numérotées et validées une à une en labo.',
+        b: 'Jetons, composants, états, 29 animations numérotées et validées une à une en labo.',
       },
       {
         t: 'Construire le front',
         b: "Développer l'interface complète en React et TypeScript, écrans, moteur de nébuleuse compris.",
       },
     ],
-    systemeLabel: '06 — Le système',
-    systemeTitle: ['Documenté pour ', 'tenir sans moi.'],
+    systemeLabel: '05 — Le design system',
+    systemeTitle: ['Un système complet, ', 'documenté pour tenir sans moi.'],
     systemeP:
-      "Un design system ne vaut que si quelqu'un d'autre peut l'utiliser. Chaque choix est écrit, chaque composant testé, chaque paire de contraste vérifiée.",
+      "Un design system ne vaut que si quelqu'un d'autre peut l'utiliser sans me demander. Chaque composant a son statut et sa page de documentation, chaque valeur est un jeton, chaque règle est tenue par un test qui casse la CI quand on la franchit.",
     systemeCards: [
       {
-        n: '28',
+        n: '53',
+        t: 'composants documentés',
+        b: '52 stables, un déprécié et signalé comme tel. Statut, variantes, états et usages réels : chacun a sa page.',
+      },
+      {
+        n: '202',
+        t: 'jetons de design',
+        b: 'Couleur, espace, rayon, ombre, typographie, durée. Aucune valeur en dur dans un composant — un test d’hygiène le vérifie.',
+      },
+      {
+        n: '29',
         t: 'animations numérotées',
-        b: "De M01, l'entrée de l'accueil, à M28 — chacune avec sa durée, sa courbe et son motif. Validées en labo avant d'être codées.",
+        b: "De M01, l'entrée de l'accueil, à M29. Chacune a sa durée, sa courbe et son motif, validées en labo avant d'être codées.",
+      },
+      {
+        n: '524',
+        t: 'fichiers de tests',
+        b: 'Jetons, composants, états, contrastes, mouvement réduit. Le système est tenu par ses tests, pas par ma mémoire.',
       },
       {
         n: '10',
         t: 'ambiances de marque',
-        b: 'Une par business unit, imposée. Les palettes s’interpolent canal par canal quand on passe de l’une à l’autre.',
+        b: 'Une par business unit, attribuée et non modifiable. Les palettes s’interpolent canal par canal d’une ambiance à l’autre.',
       },
       {
-        n: 'AA',
-        t: 'WCAG 2.2',
-        b: 'Contraste ≥ 4,5:1 vérifié par paires testées, navigation clavier complète, zones annoncées, mouvement réduit respecté.',
-      },
-      {
-        n: '5',
+        n: '6',
         t: 'typographies de message',
-        b: 'Dont Atkinson Hyperlegible, pour la dyslexie et la malvoyance. Thème clair, sombre ou système, au choix.',
+        b: 'Dont Atkinson Hyperlegible, dessinée pour la dyslexie et la malvoyance. Au choix de la personne, avec la taille et l’interligne.',
       },
     ],
-    finTitle: 'Talia peut se tromper.',
-    finP: "La mention est permanente sous le champ. C'était un choix, pas une précaution juridique : un assistant qui ne dit jamais ses limites n'est pas digne de confiance.",
+    ambiancesTitle: 'Dix ambiances, une par business unit',
+    ambiancesP:
+      'Le collaborateur reconnaît la sienne sans avoir à la choisir. L’interface, elle, ne bouge pas d’un pixel — seule Talia change de couleur, ici au fil de la page.',
+    a11yTitle: ['Accessible par défaut, ', 'pas en rattrapage.'],
+    a11yP:
+      'WCAG 2.2 niveau AA et RGAA 4.1 — tenus par des tests automatisés, pas par une bonne intention en fin de projet.',
+    a11yList: [
+      {
+        t: 'Contraste',
+        b: 'Chaque paire texte/fond est vérifiée par un test, dans les trois thèmes — clair, sombre et système. Un jeton qui passe sous 4,5:1 fait échouer la CI.',
+      },
+      {
+        t: 'Clavier',
+        b: 'Tout le produit se traverse sans souris. Anneau de focus visible partout, ordre de tabulation vérifié écran par écran, raccourcis documentés.',
+      },
+      {
+        t: 'Lecteurs d’écran',
+        b: 'Régions nommées, états annoncés, réponse en cours signalée puis annoncée une fois terminée — pas mot par mot.',
+      },
+      {
+        t: 'Lecture',
+        b: 'Six typographies de message, taille et interligne réglables, thème au choix. Les préférences suivent la personne d’une session à l’autre.',
+      },
+      {
+        t: 'Mouvement',
+        b: 'Chacune des 29 animations a sa version réduite. En mouvement réduit, la nébuleuse se pose sans s’agiter — y compris sur cette page.',
+      },
+    ],
   },
   en: {
     heroEyebrow: ['Design system', 'Front-end', '2026'],
     metaRole: 'Design & front-end',
     metaClient: 'SPVIE Group — internal',
     metaYear: '2026',
-    metaTools: 'React, TypeScript, Figma',
+    metaTools: 'React, TypeScript',
     scroll: 'Scroll',
     manifesteLabel: '01 — The product',
     manifesteTitle: ['An internal assistant, ', 'not another chatbot.'],
@@ -173,12 +204,7 @@ const STRINGS = {
     ],
     nebuleuseNote:
       'The product ships two engines: a WebGL renderer and a visually identical Canvas 2D fallback. This page uses the latter — no three.js shipped for a single page.',
-    ambiancesLabel: '03 — Ten moods',
-    ambiancesTitle: ['One app, ', 'ten colours.'],
-    ambiancesP:
-      'Every business unit gets its own mood, assigned and not editable: people recognise theirs without having to pick it. The interface itself never moves — only Talia changes colour.',
-    ambiancesHint: 'Scroll: the nebula moves from one mood to the next.',
-    produitLabel: '04 — The product',
+    produitLabel: '03 — On screen',
     produitTitle: ['What it looks like ', 'on screen.'],
     screens: {
       accueil: {
@@ -202,9 +228,10 @@ const STRINGS = {
         b: 'Pinned conversations, grouped by time, searchable, renameable. Dense without being cramped: this is the screen people move through fastest.',
       },
     },
-    mobileTitle: 'And the same product in your pocket.',
-    mobileNote: 'Installable from Edge as an app, with an offline screen.',
-    techLabel: '05 — My role',
+    mobileTitle: 'And the same product in your pocket',
+    mobileNote:
+      'Installable from Edge as an app, with an offline screen. Same components, same system — not a stripped-down version.',
+    techLabel: '04 — My role',
     techTitle: ['The back end existed. ', 'Unfinished.'],
     techP: [
       'I read it before drawing anything. Understanding what it could already do, what it could not do yet, and what it would cost to teach it.',
@@ -222,121 +249,155 @@ const STRINGS = {
       },
       {
         t: 'Design the system',
-        b: 'Tokens, components, states, 28 numbered animations validated one by one in a lab.',
+        b: 'Tokens, components, states, 29 numbered animations validated one by one in a lab.',
       },
       {
         t: 'Build the front end',
         b: 'Develop the full interface in React and TypeScript, screens and nebula engine included.',
       },
     ],
-    systemeLabel: '06 — The system',
-    systemeTitle: ['Documented to ', 'hold without me.'],
+    systemeLabel: '05 — The design system',
+    systemeTitle: ['A complete system, ', 'documented to hold without me.'],
     systemeP:
-      'A design system is only worth something if someone else can use it. Every choice is written down, every component tested, every contrast pair checked.',
+      'A design system is only worth something if someone else can use it without asking me. Every component has a status and a documentation page, every value is a token, and every rule is held by a test that breaks CI when you cross it.',
     systemeCards: [
       {
-        n: '28',
+        n: '53',
+        t: 'documented components',
+        b: '52 stable, one deprecated and flagged as such. Status, variants, states and real usage: each one has its page.',
+      },
+      {
+        n: '202',
+        t: 'design tokens',
+        b: 'Colour, space, radius, shadow, type, duration. No hard-coded value inside a component — a hygiene test checks it.',
+      },
+      {
+        n: '29',
         t: 'numbered animations',
-        b: 'From M01, the home screen entrance, to M28 — each with its duration, its curve and its pattern. Validated in a lab before being coded.',
+        b: 'From M01, the home screen entrance, to M29. Each with its duration, its curve and its pattern, validated in a lab before being coded.',
+      },
+      {
+        n: '524',
+        t: 'test files',
+        b: 'Tokens, components, states, contrast, reduced motion. The system is held by its tests, not by my memory.',
       },
       {
         n: '10',
         t: 'brand moods',
-        b: 'One per business unit, assigned. Palettes interpolate channel by channel when moving from one to the next.',
+        b: 'One per business unit, assigned and not editable. Palettes interpolate channel by channel from one mood to the next.',
       },
       {
-        n: 'AA',
-        t: 'WCAG 2.2',
-        b: 'Contrast ≥ 4.5:1 verified through tested pairs, full keyboard navigation, announced regions, reduced motion honoured.',
-      },
-      {
-        n: '5',
+        n: '6',
         t: 'message typefaces',
-        b: 'Including Atkinson Hyperlegible, for dyslexia and low vision. Light, dark or system theme, as you prefer.',
+        b: 'Including Atkinson Hyperlegible, drawn for dyslexia and low vision. Up to the reader, along with size and line height.',
       },
     ],
-    finTitle: 'Talia can be wrong.',
-    finP: 'The line sits permanently under the field. It was a choice, not a legal precaution: an assistant that never states its limits does not deserve trust.',
+    ambiancesTitle: 'Ten moods, one per business unit',
+    ambiancesP:
+      'People recognise theirs without having to pick it. The interface itself never moves — only Talia changes colour, here as the page scrolls.',
+    a11yTitle: ['Accessible by default, ', 'not as a retrofit.'],
+    a11yP:
+      'WCAG 2.2 level AA and RGAA 4.1 — held by automated tests, not by good intentions at the end of the project.',
+    a11yList: [
+      {
+        t: 'Contrast',
+        b: 'Every text/background pair is checked by a test, across all three themes — light, dark and system. A token dropping below 4.5:1 fails CI.',
+      },
+      {
+        t: 'Keyboard',
+        b: 'The whole product works without a mouse. Visible focus ring everywhere, tab order checked screen by screen, shortcuts documented.',
+      },
+      {
+        t: 'Screen readers',
+        b: 'Named regions, announced states, an answer in progress flagged then announced once complete — not word by word.',
+      },
+      {
+        t: 'Reading',
+        b: 'Six message typefaces, adjustable size and line height, theme of your choice. Preferences follow you from one session to the next.',
+      },
+      {
+        t: 'Motion',
+        b: 'Each of the 29 animations has its reduced variant. Under reduced motion the nebula settles without stirring — on this page too.',
+      },
+    ],
   },
 };
 
-/** Repères de scroll : où la nébuleuse doit se poser, section par section. */
+/* Repères de la nébuleuse, exprimés DANS LA FENÊTRE et non dans la page :
+   tant qu'on reste dans une section, la cible ne bouge pas d'un pixel — c'est
+   le texte qui défile. Au changement de section, le ressort de TaliaNebula
+   l'emmène doucement au repère suivant. */
 type Stage = {
-  /** Sélecteur de l'ancre dans la page. */
-  anchor: string;
-  /** Rayon = demi-largeur de l'ancre × ce facteur. */
-  radius: number;
+  /** Centre, en fraction de la fenêtre. 0 = centre, −0,5 = bord gauche. */
+  x: number;
+  /** Idem en hauteur, positif vers le haut. */
+  y: number;
+  /** Rayon en px, déduit de la fenêtre. */
+  r: (vw: number, vh: number) => number;
   density: number;
   gather: number;
   opacity: number;
 };
 
+const clamp = (min: number, v: number, max: number) =>
+  Math.min(max, Math.max(min, v));
+
+/** Échelle de la nébuleuse dans le produit (jeton --hero-anchor-size). */
+const produitScale = (vw: number) => clamp(63, vw * 0.0625, 90);
+/** Taille « en passant » : présente, jamais encombrante. */
+const asideScale = (vw: number) => clamp(70, vw * 0.07, 104);
+
 const STAGES: Record<string, Stage> = {
   hero: {
-    anchor: '.t-anchor-hero',
-    radius: 1,
+    x: 0,
+    y: 0.1,
+    r: produitScale,
     density: 1.05,
     gather: 1,
     opacity: 1,
   },
   manifeste: {
-    anchor: '.t-anchor-manif',
-    radius: 1,
+    x: 0.34,
+    y: -0.03,
+    r: asideScale,
     density: 1.05,
     gather: 1,
-    opacity: 0.7,
+    opacity: 0.75,
   },
   nebuleuse: {
-    anchor: '.t-anchor-neb',
-    radius: 1,
+    x: 0.25,
+    y: 0,
+    r: (vw, vh) => clamp(96, Math.min(vw * 0.13, vh * 0.24), 190),
     density: 1.05,
     gather: 1,
     opacity: 1,
   },
-  ambiances: {
-    anchor: '.t-anchor-amb',
-    radius: 1,
-    density: 1.05,
-    gather: 1,
-    opacity: 1,
-  },
-  // M02 : la nébuleuse devient le mini-avatar — moins de particules, plus petite.
-  avatar: {
-    anchor: '.t-anchor-avatar',
-    radius: 0.74,
-    density: 0.17,
-    gather: 1,
-    opacity: 1,
-  },
-  // Puis elle s'efface : les captures ont besoin d'un fond propre.
+  // Les captures : la nébuleuse passe en énorme, déborde à gauche, et ne
+  // bouge plus pendant que les écrans s'empilent à droite.
   ecrans: {
-    anchor: '.t-anchor-avatar',
-    radius: 0.74,
-    density: 0.17,
+    x: -0.42,
+    y: 0,
+    r: (vw, vh) => Math.max(vw * 0.38, vh * 0.52),
+    density: 1.05,
     gather: 1,
-    opacity: 0,
+    opacity: 0.9,
   },
   technique: {
-    anchor: '.t-anchor-tech',
-    radius: 1,
+    x: 0.36,
+    y: 0.12,
+    r: asideScale,
     density: 0.8,
     gather: 1,
-    opacity: 0.6,
+    opacity: 0.5,
   },
+  // Fin de page : les particules repartent dans toute la scène.
   systeme: {
-    anchor: '.t-anchor-tech',
-    radius: 1,
-    density: 0.8,
-    gather: 1,
-    opacity: 0,
-  },
-  // Dispersion finale : les particules repartent dans toute la scène.
-  fin: {
-    anchor: '.t-anchor-fin',
-    radius: 1,
+    x: 0,
+    y: 0,
+    r: (vw, vh) => Math.min(vh * 0.52, vw * 0.44),
     density: 1.05,
-    gather: 0.08,
-    opacity: 0.85,
+    gather: 0.12,
+    opacity: 0.32,
   },
 };
 
@@ -349,10 +410,9 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
   const [ambiance, setAmbiance] = useState(0);
   const ambianceRef = useRef(0);
 
-  /* Un seul passage au scroll : il choisit l'étape active (la section dont le
-     centre est le plus proche du centre de l'écran), pose la cible de la
-     nébuleuse sur l'ancre correspondante, et — dans la section des ambiances —
-     la fait changer de couleur ligne par ligne (M24). */
+  /* Un seul passage au scroll : il choisit l'étape active (la section qui
+     contient le centre de l'écran), pose le repère de la nébuleuse dans la
+     fenêtre, et fait défiler les dix ambiances sur la hauteur de la page. */
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -361,11 +421,12 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
     function read() {
       const r = rootRef.current;
       if (!r) return;
+      const vw = innerWidth;
       const vh = innerHeight;
+      const mid = vh / 2;
       const sections = Array.from(
         r.querySelectorAll<HTMLElement>('[data-stage]'),
       );
-      const mid = vh / 2;
       let best: HTMLElement | null = null;
       let bestDist = Infinity;
       for (const s of sections) {
@@ -383,38 +444,30 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
           best = s;
         }
       }
-      const stage = STAGES[best?.dataset.stage ?? 'hero'] ?? STAGES.hero;
-      setOpacity(stage.opacity);
-      const anchor = r.querySelector<HTMLElement>(stage.anchor);
-      if (anchor) {
-        const ar = anchor.getBoundingClientRect();
-        neb.current?.target({
-          x: ar.left + ar.width / 2 - innerWidth / 2,
-          y: -(ar.top + ar.height / 2 - vh / 2),
-          r: (ar.width / 2) * stage.radius,
-          density: stage.density,
-          gather: stage.gather,
-        });
-      }
+      const key = best?.dataset.stage ?? 'hero';
+      const stage = STAGES[key] ?? STAGES.hero;
+      // Sur mobile la nébuleuse géante passe derrière les cartes : à pleine
+      // intensité elle rendrait les titres de section illisibles.
+      const narrow = vw < 860;
+      setOpacity(narrow && key === 'ecrans' ? 0.5 : stage.opacity);
+      neb.current?.target({
+        x: stage.x * vw,
+        y: stage.y * vh,
+        r: stage.r(vw, vh),
+        density: stage.density,
+        gather: stage.gather,
+      });
 
-      // Ambiance active : la ligne la plus proche du centre de l'écran.
-      const rows = Array.from(r.querySelectorAll<HTMLElement>('.t-amb-row'));
-      if (rows.length) {
-        let pick = ambianceRef.current;
-        let pickDist = Infinity;
-        rows.forEach((row, i) => {
-          const rect = row.getBoundingClientRect();
-          const d = Math.abs(rect.top + rect.height / 2 - vh / 2);
-          if (d < pickDist) {
-            pickDist = d;
-            pick = i;
-          }
-        });
-        if (pick !== ambianceRef.current) {
-          ambianceRef.current = pick;
-          setAmbiance(pick);
-          neb.current?.ambiance(AMBIANCE_NAMES[pick], 500);
-        }
+      // Les dix ambiances se succèdent sur la hauteur de la page : une seule
+      // app, dix couleurs — montré plutôt que raconté.
+      const doc = document.body;
+      const span = Math.max(1, doc.scrollHeight - vh);
+      const n = AMBIANCE_NAMES.length;
+      const pick = clamp(0, Math.floor((doc.scrollTop / span) * n), n - 1);
+      if (pick !== ambianceRef.current) {
+        ambianceRef.current = pick;
+        setAmbiance(pick);
+        neb.current?.ambiance(AMBIANCE_NAMES[pick], 900);
       }
     }
 
@@ -470,7 +523,6 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
       <TaliaNebula ref={neb} isDark={isDark} opacity={opacity} />
 
       <section className="t-hero" data-stage="hero">
-        <i className="t-anchor t-anchor-hero" aria-hidden="true" />
         <div className="t-hero-in">
           <span className="t-ey">
             {t.heroEyebrow.map((e) => (
@@ -492,7 +544,6 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
       </section>
 
       <section className="t-sec t-manifeste" data-stage="manifeste">
-        <i className="t-anchor t-anchor-manif" aria-hidden="true" />
         <span className="t-label">{t.manifesteLabel}</span>
         <h2 className="t-lead">
           {t.manifesteTitle[0]}
@@ -517,63 +568,26 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
           ))}
           <p className="t-note">{t.nebuleuseNote}</p>
         </div>
-        <div className="t-neb-stage">
-          <i className="t-anchor t-anchor-neb" aria-hidden="true" />
-        </div>
       </section>
 
-      <section className="t-sec t-amb" data-stage="ambiances">
-        <div className="t-amb-head">
-          <span className="t-label">{t.ambiancesLabel}</span>
+      {/* 03 : les écrans s'empilent à droite, la nébuleuse tient la gauche. */}
+      <section className="t-sec t-produit" data-stage="ecrans">
+        <div className="t-prod-head">
+          <span className="t-label">{t.produitLabel}</span>
           <h2 className="t-lead">
-            {t.ambiancesTitle[0]}
-            <em>{t.ambiancesTitle[1]}</em>
+            {t.produitTitle[0]}
+            <em>{t.produitTitle[1]}</em>
           </h2>
-          <p>{t.ambiancesP}</p>
-          <p className="t-note">{t.ambiancesHint}</p>
         </div>
-        <div className="t-amb-grid">
-          <div className="t-amb-list">
-            {AMBIANCE_NAMES.map((name, i) => (
-              <div
-                className={`t-amb-row${i === ambiance ? ' on' : ''}`}
-                key={name}
-              >
-                <span className="t-amb-n">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="t-amb-name">{AMBIANCES[name].label}</span>
-                <span className="t-amb-swatches">
-                  {AMBIANCES[name].nebula.map((c) => (
-                    <i key={c} style={{ background: c }} />
-                  ))}
-                </span>
-                <span className="t-amb-hex">{AMBIANCES[name].accent}</span>
-              </div>
-            ))}
-          </div>
-          <div className="t-amb-stage">
-            <i className="t-anchor t-anchor-amb" aria-hidden="true" />
-          </div>
-        </div>
-      </section>
-
-      <section className="t-sec t-produit">
-        <div className="t-prod-head" data-stage="avatar">
-          <i className="t-anchor t-anchor-avatar" aria-hidden="true" />
-          <div>
-            <span className="t-label">{t.produitLabel}</span>
-            <h2 className="t-lead">
-              {t.produitTitle[0]}
-              <em>{t.produitTitle[1]}</em>
-            </h2>
-          </div>
-        </div>
-        <div className="t-screens" data-stage="ecrans">
-          {SCREENS.map((s) => {
+        <div className="t-stack">
+          {SCREENS.map((s, i) => {
             const c = t.screens[s.id];
             return (
-              <figure className="t-screen" key={s.id}>
+              <figure
+                className="t-card"
+                key={s.id}
+                style={{ '--i': i } as React.CSSProperties}
+              >
                 <img
                   src={isDark ? s.dark : s.light}
                   alt={c.t}
@@ -587,26 +601,30 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
               </figure>
             );
           })}
-        </div>
-        <div className="t-mobile" data-stage="ecrans">
-          <h3>{t.mobileTitle}</h3>
-          <div className="t-phones">
-            {PHONES.map((p) => (
-              <img
-                key={p.id}
-                src={isDark ? p.dark : p.light}
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            ))}
-          </div>
-          <p className="t-note">{t.mobileNote}</p>
+          <figure
+            className="t-card t-card-mob"
+            style={{ '--i': SCREENS.length } as React.CSSProperties}
+          >
+            <div className="t-phones">
+              {PHONES.map((p) => (
+                <img
+                  key={p.id}
+                  src={isDark ? p.dark : p.light}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+            </div>
+            <figcaption>
+              <strong>{t.mobileTitle}</strong>
+              <span>{t.mobileNote}</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section className="t-sec t-tech" data-stage="technique">
-        <i className="t-anchor t-anchor-tech" aria-hidden="true" />
         <span className="t-label">{t.techLabel}</span>
         <h2 className="t-lead">
           {t.techTitle[0]}
@@ -630,7 +648,7 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
 
       <section className="t-sec t-system" data-stage="systeme">
         <span className="t-label">{t.systemeLabel}</span>
-        <h2 className="t-lead">
+        <h2 className="t-lead t-lead-wide">
           {t.systemeTitle[0]}
           <em>{t.systemeTitle[1]}</em>
         </h2>
@@ -644,12 +662,45 @@ export default function TaliaShowcase({ projet }: { projet: Projet }) {
             </div>
           ))}
         </div>
-      </section>
 
-      <section className="t-sec t-fin" data-stage="fin">
-        <i className="t-anchor t-anchor-fin" aria-hidden="true" />
-        <h2 className="t-fin-title">{t.finTitle}</h2>
-        <p>{t.finP}</p>
+        {/* Les dix ambiances, en une ligne : l'essentiel sans la place. */}
+        <div className="t-amb">
+          <h3>{t.ambiancesTitle}</h3>
+          <p>{t.ambiancesP}</p>
+          <ul className="t-amb-strip">
+            {AMBIANCE_NAMES.map((name, i) => (
+              <li
+                className={`t-amb-chip${i === ambiance ? ' on' : ''}`}
+                key={name}
+              >
+                <span className="t-amb-dots" aria-hidden="true">
+                  {AMBIANCES[name].nebula.map((c) => (
+                    <i key={c} style={{ background: c }} />
+                  ))}
+                </span>
+                {AMBIANCES[name].label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="t-a11y">
+          <div className="t-a11y-head">
+            <h3>
+              {t.a11yTitle[0]}
+              <em>{t.a11yTitle[1]}</em>
+            </h3>
+            <p>{t.a11yP}</p>
+          </div>
+          <dl className="t-a11y-list">
+            {t.a11yList.map((c) => (
+              <div key={c.t}>
+                <dt>{c.t}</dt>
+                <dd>{c.b}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       <ContactFooter />

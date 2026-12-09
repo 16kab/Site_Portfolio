@@ -17,6 +17,18 @@ import { AMBIANCES, M01_ENTREE, ressortDoux } from './nebula/tokens';
 /** Courbe « doux » de Talia, forme CSS (la forme JS vit dans tokens.ts). */
 const EASE_DOUX_CSS = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 
+/* Pulsation du ressort qui porte la nébuleuse d'un repère à l'autre. Amorti
+   critique : départ et arrivée sans à-coup, aucun dépassement, ~1,2 s pour
+   franchir la page. C'est ce qui remplace l'ancien suivi image par image, qui
+   collait au scroll puis sautait d'une section à l'autre. */
+const GLIDE = 3.6;
+/** Rattrapage des réglages non spatiaux (densité, condensation). */
+const SETTLE = 0.22;
+/* Rayon de référence : celui de la nébuleuse dans le produit. Au-delà, la
+   taille des points suit le rayon — sinon 2 600 particules étalées sur dix
+   fois la surface donnent une nébuleuse pâle et clairsemée. */
+const REF_RADIUS = 90;
+
 export interface NebulaTarget {
   /** Centre en px CSS, 0 = centre de la scène, y vers le haut. */
   x: number;
@@ -60,6 +72,9 @@ const TaliaNebula = forwardRef<NebulaHandle, TaliaNebulaProps>(
       gather: 1,
     });
     const live = useRef<NebulaTarget | null>(null);
+    /** Vitesse du ressort, par axe. */
+    const vel = useRef({ x: 0, y: 0, r: 0 });
+    const look = useRef(NEBULA_LOOK.dark);
 
     useEffect(() => {
       const host = hostRef.current;
@@ -109,19 +124,35 @@ const TaliaNebula = forwardRef<NebulaHandle, TaliaNebulaProps>(
           : Math.min(1, (now - start) / M01_ENTREE.duration);
         const cur = live.current;
         if (cur) {
-          // Approche exponentielle : rattrape vite, n'oscille jamais. Sans
-          // mouvement, la cible est atteinte dès la première image.
-          const k = reduced ? 1 : 1 - 0.0005 ** dt;
-          cur.x += (goal.current.x - cur.x) * k;
-          cur.y += (goal.current.y - cur.y) * k;
-          cur.r += (goal.current.r - cur.r) * k;
-          cur.density += (goal.current.density - cur.density) * k;
-          cur.gather += (goal.current.gather - cur.gather) * k;
+          const g = goal.current;
+          if (reduced) {
+            cur.x = g.x;
+            cur.y = g.y;
+            cur.r = g.r;
+            cur.density = g.density;
+            cur.gather = g.gather;
+          } else {
+            // Ressort amorti critique sur le placement : la nébuleuse ne colle
+            // pas au scroll, elle glisse d'un repère à l'autre et s'immobilise.
+            const v = vel.current;
+            for (const axis of ['x', 'y', 'r'] as const) {
+              const a =
+                -2 * GLIDE * v[axis] - GLIDE * GLIDE * (cur[axis] - g[axis]);
+              v[axis] += a * dt;
+              cur[axis] += v[axis] * dt;
+            }
+            const k = 1 - SETTLE ** dt;
+            cur.density += (g.density - cur.density) * k;
+            cur.gather += (g.gather - cur.gather) * k;
+          }
           engine.set({
             x: cur.x,
             y: cur.y,
             r: cur.r,
             density: cur.density,
+            // La taille des points suit le rayon : la densité apparente, donc
+            // l'éclat, reste celle du produit quelle que soit l'échelle.
+            pointPx: look.current.pointPx * Math.max(1, cur.r / REF_RADIUS),
             // Tant que M01 n'est pas finie, c'est elle qui tient la condensation.
             gather: entry < 1 ? ressortDoux(entry) * cur.gather : cur.gather,
           });
@@ -143,8 +174,8 @@ const TaliaNebula = forwardRef<NebulaHandle, TaliaNebulaProps>(
     /* Le rendu clair a ses propres réglages : sur fond pâle la nébuleuse
      paraissait délavée (réglage validé côté Talia). */
     useEffect(() => {
-      const look = NEBULA_LOOK[isDark ? 'dark' : 'light'];
-      engineRef.current?.set({ vivid: look.vivid, pointPx: look.pointPx });
+      look.current = NEBULA_LOOK[isDark ? 'dark' : 'light'];
+      engineRef.current?.set({ vivid: look.current.vivid });
     }, [isDark]);
 
     useImperativeHandle(
@@ -156,6 +187,7 @@ const TaliaNebula = forwardRef<NebulaHandle, TaliaNebulaProps>(
         snapTo: (t) => {
           Object.assign(goal.current, t);
           if (live.current) Object.assign(live.current, goal.current);
+          vel.current = { x: 0, y: 0, r: 0 };
           const g = goal.current;
           engineRef.current?.set({
             x: g.x,

@@ -23,9 +23,9 @@ import onboardingRhArrivantImage from 'figma:asset/onboarding-rh-arrivant.webp';
 import onboardingRhHeroImage from 'figma:asset/onboarding-rh-hero.webp';
 import symaHeroImage from 'figma:asset/syma-hero.webp';
 import symaScreensImage from 'figma:asset/syma-screens.webp';
-import taliaHeroImage from 'figma:asset/talia-accueil-dark.webp';
 import taliaListeImage from 'figma:asset/talia-conversations-dark.webp';
 import taliaFilImage from 'figma:asset/talia-fil-reponse-dark.webp';
+import taliaNebuleuseImage from 'figma:asset/talia-nebuleuse.webp';
 import taliaProjetImage from 'figma:asset/talia-projet-dark.webp';
 import trackitHeroImage from 'figma:asset/trackit-hero.webp';
 import trackitScreensImage from 'figma:asset/trackit-screens.webp';
@@ -60,6 +60,66 @@ export interface Projet {
 }
 
 export const projetsData: Projet[] = [
+  {
+    id: 'talia',
+    category: 'web',
+    tileSize: 'l',
+    accent: '#7C5CFF',
+    title: 'Talia',
+    subtitle: "Donner un visage à l'IA interne du groupe.",
+    year: '2026',
+    description:
+      'Assistant IA interne de SPVIE : design system, direction artistique et développement front complet. Une nébuleuse de particules incarne Talia, et dix ambiances donnent sa couleur à chaque business unit.',
+    tags: [
+      'Design system',
+      'Product Design',
+      'Direction artistique',
+      'Développement',
+    ],
+    brand: 'Talia',
+    natureProduit: 'Assistant conversationnel interne (web et PWA)',
+    utilisateurPrincipal:
+      'Tous les collaborateurs du groupe, toutes BU confondues',
+    objectifProduit:
+      "Faire gagner du temps sur la rédaction, la synthèse et la recherche d'information interne, dans un cadre confidentiel et autorisé.",
+    contexte:
+      "SPVIE voulait son propre assistant IA plutôt que de laisser partir des informations internes vers des outils grand public. Talia s'appuie sur les documents du groupe, cite ses sources, et oriente chaque demande vers l'agent métier de la BU qui la pose.\n\nLe back existait déjà, mais incomplet. Mon rôle couvrait le design et tout le front — avec, en amont, la compréhension du back et les évolutions à lui demander.",
+    problematique:
+      "Un assistant IA interne ne se gagne pas sur la technique : il se gagne sur la confiance et sur l'envie de s'en servir.\n\nLes points clés :\n\n• Donner à Talia une présence propre, loin de l'esthétique « IA » générique\n• Rendre visible d'où vient chaque réponse\n• Servir dix business units avec une seule application",
+    role: 'Design et développement front de bout en bout : direction artistique, design system (jetons, composants, 29 animations validées en labo), écrans, et implémentation complète en React et TypeScript — moteur de la nébuleuse compris. En amont, lecture du back existant et formulation des évolutions nécessaires au développeur back.',
+    interventions: [
+      'Direction artistique & identité de Talia',
+      'Design system (jetons, composants, animations)',
+      'Conception des écrans et des états',
+      'Développement front (React, TypeScript)',
+    ],
+    demarche: [
+      {
+        title: 'Comprendre le back',
+        content:
+          'Lire le back existant pour savoir ce qui était disponible, à quel coût, et demander les évolutions qui manquaient à la vision produit.',
+      },
+      {
+        title: 'Incarner Talia',
+        content:
+          "Concevoir la nébuleuse de particules : condensation à l'ouverture, réflexion, réponse, passage au mini-avatar.",
+      },
+      {
+        title: 'Poser le système',
+        content:
+          "Jetons, composants, dix ambiances de BU, 29 animations numérotées et validées une à une en labo d'animations.",
+      },
+      {
+        title: 'Construire le front',
+        content:
+          "Développer l'interface complète en React et TypeScript, accessible (WCAG 2.2 AA), en thème clair et sombre.",
+      },
+    ],
+    impact:
+      "Un produit complet, documenté pour être repris :\n\n• Un design system testé, du jeton au composant\n• 29 animations validées avant d'être codées\n• Accessibilité WCAG 2.2 AA tenue par des paires de contraste vérifiées\n• Une interface prête à être branchée sur le back",
+    image: taliaNebuleuseImage,
+    gallery: [taliaFilImage, taliaProjetImage, taliaListeImage],
+  },
   // ─ Nouveaux projets (contenu texte provisoire, à rédiger) ─────
   {
     id: 'mauni',
@@ -653,66 +713,6 @@ export const projetsData: Projet[] = [
       "La refonte a permis de :\n\n• Moderniser l'interface mobile\n• Améliorer la lisibilité des informations\n• Renforcer la cohérence avec les autres produits digitaux du groupe\n\nLes retours internes ont été positifs, notamment sur la clarté et la modernisation de l'expérience mobile.",
     image: cgrmHeroImage,
     gallery: [cgrmScreensImage],
-  },
-  {
-    id: 'talia',
-    category: 'web',
-    tileSize: 'l',
-    accent: '#7C5CFF',
-    title: 'Talia',
-    subtitle: "Donner un visage à l'IA interne du groupe.",
-    year: '2026',
-    description:
-      'Assistant IA interne de SPVIE : design system, direction artistique et développement front complet. Une nébuleuse de particules incarne Talia, et dix ambiances donnent sa couleur à chaque business unit.',
-    tags: [
-      'Design system',
-      'Product Design',
-      'Direction artistique',
-      'Développement',
-    ],
-    brand: 'Talia',
-    natureProduit: 'Assistant conversationnel interne (web et PWA)',
-    utilisateurPrincipal:
-      'Tous les collaborateurs du groupe, toutes BU confondues',
-    objectifProduit:
-      "Faire gagner du temps sur la rédaction, la synthèse et la recherche d'information interne, dans un cadre confidentiel et autorisé.",
-    contexte:
-      "SPVIE voulait son propre assistant IA plutôt que de laisser partir des informations internes vers des outils grand public. Talia s'appuie sur les documents du groupe, cite ses sources, et oriente chaque demande vers l'agent métier de la BU qui la pose.\n\nLe back existait déjà, mais incomplet. Mon rôle couvrait le design et tout le front — avec, en amont, la compréhension du back et les évolutions à lui demander.",
-    problematique:
-      "Un assistant IA interne ne se gagne pas sur la technique : il se gagne sur la confiance et sur l'envie de s'en servir.\n\nLes points clés :\n\n• Donner à Talia une présence propre, loin de l'esthétique « IA » générique\n• Rendre visible d'où vient chaque réponse\n• Servir dix business units avec une seule application",
-    role: 'Design et développement front de bout en bout : direction artistique, design system (jetons, composants, 28 animations validées en labo), écrans, et implémentation complète en React et TypeScript — moteur de la nébuleuse compris. En amont, lecture du back existant et formulation des évolutions nécessaires au développeur back.',
-    interventions: [
-      'Direction artistique & identité de Talia',
-      'Design system (jetons, composants, animations)',
-      'Conception des écrans et des états',
-      'Développement front (React, TypeScript)',
-    ],
-    demarche: [
-      {
-        title: 'Comprendre le back',
-        content:
-          'Lire le back existant pour savoir ce qui était disponible, à quel coût, et demander les évolutions qui manquaient à la vision produit.',
-      },
-      {
-        title: 'Incarner Talia',
-        content:
-          "Concevoir la nébuleuse de particules : condensation à l'ouverture, réflexion, réponse, passage au mini-avatar.",
-      },
-      {
-        title: 'Poser le système',
-        content:
-          "Jetons, composants, dix ambiances de BU, 28 animations numérotées et validées une à une en labo d'animations.",
-      },
-      {
-        title: 'Construire le front',
-        content:
-          "Développer l'interface complète en React et TypeScript, accessible (WCAG 2.2 AA), en thème clair et sombre.",
-      },
-    ],
-    impact:
-      "Un produit complet, documenté pour être repris :\n\n• Un design system testé, du jeton au composant\n• 28 animations validées avant d'être codées\n• Accessibilité WCAG 2.2 AA tenue par des paires de contraste vérifiées\n• Une interface prête à être branchée sur le back",
-    image: taliaHeroImage,
-    gallery: [taliaFilImage, taliaProjetImage, taliaListeImage],
   },
 ];
 

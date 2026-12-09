@@ -532,7 +532,7 @@ export const projetsDataEn: Record<string, ProjetTranslation> = {
       "SPVIE wanted its own AI assistant rather than letting internal information flow into consumer tools. Talia draws on the group's documents, cites its sources, and routes every request to the business agent of the unit that asked.\n\nThe back end already existed, but unfinished. My scope covered the design and the whole front end — and, upstream, understanding that back end and specifying the changes it needed.",
     problematique:
       'An internal AI assistant is not won on technology: it is won on trust, and on people wanting to use it.\n\nThe key points:\n\n• Give Talia a presence of her own, far from the generic "AI" aesthetic\n• Make it visible where every answer comes from\n• Serve ten business units with a single application',
-    role: 'Design and front-end development end to end: art direction, design system (tokens, components, 28 lab-validated animations), screens, and the full build in React and TypeScript — nebula engine included. Upstream, reading the existing back end and specifying the changes the back-end developer needed to make.',
+    role: 'Design and front-end development end to end: art direction, design system (tokens, components, 29 lab-validated animations), screens, and the full build in React and TypeScript — nebula engine included. Upstream, reading the existing back end and specifying the changes the back-end developer needed to make.',
     interventions: [
       "Art direction & Talia's identity",
       'Design system (tokens, components, motion)',
@@ -553,7 +553,7 @@ export const projetsDataEn: Record<string, ProjetTranslation> = {
       {
         title: 'Lay down the system',
         content:
-          'Tokens, components, ten business-unit moods, 28 numbered animations validated one by one in a motion lab.',
+          'Tokens, components, ten business-unit moods, 29 numbered animations validated one by one in a motion lab.',
       },
       {
         title: 'Build the front end',
@@ -562,6 +562,6 @@ export const projetsDataEn: Record<string, ProjetTranslation> = {
       },
     ],
     impact:
-      'A complete product, documented so it can be picked up:\n\n• A tested design system, from token to component\n• 28 animations validated before being coded\n• WCAG 2.2 AA accessibility held by verified contrast pairs\n• An interface ready to be wired to the back end',
+      'A complete product, documented so it can be picked up:\n\n• A tested design system, from token to component\n• 29 animations validated before being coded\n• WCAG 2.2 AA accessibility held by verified contrast pairs\n• An interface ready to be wired to the back end',
   },
 };
